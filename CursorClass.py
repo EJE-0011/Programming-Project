@@ -8,7 +8,7 @@ class Cursor():
 		self.joystick.init()
 
 		#setting up all the buttons on the joystick
-		self.x_button_pressed = False
+		self.a_button_pressed = False
 		self.r1_button_pressed = False
 		self.r2_button_pressed = False
 		self.options_button_pressed = False
@@ -40,12 +40,12 @@ class Cursor():
 				self.cursor_motion[event.axis] = event.value
 				if event.type == pygame.JOYBUTTONDOWN:
 					if event.button == 0:
-						self.x_button_pressed = True
-					if event.button == 4:
-						self.l1_button_pressed = True
-					if event.button == 5:
-						self.r1_button_pressed = True
+						self.a_button_pressed = True
 					if event.button == 9:
+						self.l1_button_pressed = True
+					if event.button == 10:
+						self.r1_button_pressed = True
+					if event.button == 6:
 						self.options_button_pressed = True
 
 	def move_cursor(self):

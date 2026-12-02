@@ -59,17 +59,17 @@ running = True
 #main game loop
 while running:
 
-	#needed for closing the game
-	for event in pygame.event.get():
-		if event.type == pygame.QUIT:
-			running = False
-
 	cursor.controller_input()
 	cursor.move_cursor()
 	current_menu.update_menu(cursor)
 	current_menu.draw_menu()
 	cursor.update_cursor()
-	pygame.display.flip
+	
+	#needed for closing the game
+	for event in pygame.event.get():
+		if event.type == pygame.QUIT:
+			running = False
 
+	
 	pygame.display.flip
 	Clock.tick(30)
