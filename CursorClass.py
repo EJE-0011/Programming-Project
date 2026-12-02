@@ -62,3 +62,28 @@ class Cursor():
 
 	def update_cursor(self,screen):
 		pygame.draw.circle(screen,self.cursor_colour,(int(self.cursor_x),int(self.cursor_y)),self.cursor_size)
+
+#JOYSTICK BUTTONS FOR SWITCH PRO CONTROLLER
+
+#Left -> Right   - Axis 0
+#Up -> Down      - Axis 1
+#Left -> Right   - Axis 2
+#Up -> Down      - Axis 3
+#Out -> In       - Axis 4
+#Out -> In       - Axis 5
+#A Button        - Button 0
+#B Button        - Button 1
+#X Button        - Button 2
+#Y Button        - Button 3
+#- Button        - Button 4
+#Home Button     - Button 5
+#+ Button        - Button 6
+#L. Stick In     - Button 7
+#R. Stick In     - Button 8
+#Left Bumper     - Button 9
+#Right Bumper    - Button 10
+#D-pad Up        - Button 11
+#D-pad Down      - Button 12
+#D-pad Left      - Button 13
+#D-pad Right     - Button 14
+#Capture Button  - Button 15

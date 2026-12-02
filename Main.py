@@ -31,11 +31,11 @@ def quit_game():
 	pygame.quit()
 
 play_button_sprite = pygame.image.load("Images/PlayButton.png")
-play_button_highlighted_sprite = pygame.image.load("Images//PlayButton.png") #needs changing
+play_button_highlighted_sprite = pygame.image.load("Images/PlayButtonHighlighted.png")
 settings_button_sprite = pygame.image.load("Images/SettingsButton.png")
-settings_button_highlighted_sprite = pygame.image.load("Images/SettingsButton.png") #needs changing
+settings_button_highlighted_sprite = pygame.image.load("Images/SettingsButtonHighlighted.png")
 quit_button_sprite = pygame.image.load("Images/QuitButton.png")
-quit_button_highlighted_sprite = pygame.image.load("Images/QuitButton.png") #needs changing
+quit_button_highlighted_sprite = pygame.image.load("Images/QuitButtonHighlighted.png")
 
 #repeat for all buttons
 
