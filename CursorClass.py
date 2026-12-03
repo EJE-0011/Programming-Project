@@ -50,10 +50,10 @@ class Cursor():
 
 	def move_cursor(self):
 		#x axis
-		if abs(self.cursor_motion[0]) < self.deadzone:
+		if abs(self.cursor_motion[0]) < self.cursor_deadzone:
 			self.cursor_motion[0] = 0
 		#y axis
-		if abs(self.cursor_motion[1]) < self.deadzone:
+		if abs(self.cursor_motion[1]) < self.cursor_deadzone:
 			self.cursor_motion[1] = 0
 	
 		#moves the x and y position of the cursor
@@ -65,25 +65,22 @@ class Cursor():
 
 #JOYSTICK BUTTONS FOR SWITCH PRO CONTROLLER
 
-#Left -> Right   - Axis 0
-#Up -> Down      - Axis 1
-#Left -> Right   - Axis 2
-#Up -> Down      - Axis 3
-#Out -> In       - Axis 4
-#Out -> In       - Axis 5
-#A Button        - Button 0
-#B Button        - Button 1
-#X Button        - Button 2
-#Y Button        - Button 3
-#- Button        - Button 4
-#Home Button     - Button 5
-#+ Button        - Button 6
-#L. Stick In     - Button 7
-#R. Stick In     - Button 8
-#Left Bumper     - Button 9
-#Right Bumper    - Button 10
-#D-pad Up        - Button 11
-#D-pad Down      - Button 12
-#D-pad Left      - Button 13
-#D-pad Right     - Button 14
-#Capture Button  - Button 15
+#Horizontal Axis - Axis 0
+#Vertical Axis   - Axis 1
+
+#A               - Button 0
+#B               - Button 1
+#X               - Button 2
+#Y               - Button 3
+#-               - Button 4
+#Home            - Button 5
+#+               - Button 6
+#L3              - Button 7
+#R3              - Button 8
+#L1              - Button 9
+#R1              - Button 10
+#Up D-pad        - Button 11
+#Down D-pad      - Button 12
+#Left D-pad      - Button 13
+#Right D-pad     - Button 14
+#Screenshot      - Button 15

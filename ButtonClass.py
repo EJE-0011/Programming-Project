@@ -1,7 +1,7 @@
 class Button:
 	def __init__(self,button_x_position,button_y_position,button_sprite,button_highlighted_sprite,button_action):
 		#x position of the button
-		self.x_position = button_x_position
+		self.a_position = button_x_position
 		#y position of the button
 		self.y_position = button_y_position
 		self.action = button_action
@@ -23,7 +23,7 @@ class Button:
 		else:
 			self.button_highlighted = False
 			self.image = self.button_sprite
-		if self.button_highlighted and cursor.x_button_pressed:
+		if self.button_highlighted and cursor.a_button_pressed:
 			self.action()
 
 	def draw_button(self,screen):

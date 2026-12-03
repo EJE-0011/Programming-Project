@@ -16,6 +16,7 @@ screen = pygame.display.set_mode((screen_width, screen_height))
 
 #initialises the clock which will be used to set an FPS for the game
 Clock = pygame.time.Clock()
+FPS = 30
 
 def load_main_menu():
 	current_menu = main_menu
@@ -63,7 +64,7 @@ while running:
 	cursor.move_cursor()
 	current_menu.update_menu(cursor)
 	current_menu.draw_menu()
-	cursor.update_cursor()
+	cursor.update_cursor(screen)
 	
 	#needed for closing the game
 	for event in pygame.event.get():
@@ -72,4 +73,4 @@ while running:
 
 	
 	pygame.display.flip
-	Clock.tick(30)
+	Clock.tick(FPS)
