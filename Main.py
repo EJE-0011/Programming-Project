@@ -29,7 +29,8 @@ def load_settings_menu():
 	print("hi")
 
 def quit_game():
-	pygame.quit()
+	global running
+	running = False
 
 play_button_sprite = pygame.image.load("Images/PlayButton.png")
 play_button_highlighted_sprite = pygame.image.load("Images/PlayButtonHighlighted.png")
@@ -56,21 +57,31 @@ cursor = Cursor()
 
 #continuous game loop
 running = True
-
 #main game loop
 while running:
 
-	cursor.controller_input()
-	cursor.move_cursor()
+	for event in pygame.event.get():
+		#controller input
+		if event.type == pygame.JOYAXISMOTION:
+			cursor.controller_input(event)
+		elif event.type == pygame.JOYBUTTONDOWN:
+			cursor.controller_input(event)
+		elif event.type == pygame.JOYBUTTONUP:
+			cursor.controller_input(event)
+		#quitting the game
+		elif event.type == pygame.KEYDOWN:
+			if event.key == pygame.K_ESCAPE:
+				running = False
+		elif event.type == pygame.QUIT:
+			#print(event)
+			running = False
+		
 	current_menu.update_menu(cursor)
 	current_menu.draw_menu()
-	cursor.update_cursor(screen)
+	cursor.move_cursor(screen)
 	
-	#needed for closing the game
-	for event in pygame.event.get():
-		if event.type == pygame.QUIT:
-			running = False
-
-	
-	pygame.display.flip
+	pygame.display.flip()
 	Clock.tick(FPS)
+	screen.fill((0,0,0))
+
+pygame.quit()

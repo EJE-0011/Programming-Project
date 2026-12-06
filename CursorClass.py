@@ -5,8 +5,6 @@ class Cursor():
 		#initialises the controller and chooses the first contoller if multiple are connected to the device
 		pygame.joystick.init()
 		self.joystick = pygame.joystick.Joystick(0)
-		self.joystick.init()
-
 		#setting up all the buttons on the joystick
 		self.a_button_pressed = False
 		self.r1_button_pressed = False
@@ -21,34 +19,42 @@ class Cursor():
 		self.cursor_motion = [0,0]
 
 		#creates a deadzone where no controller input will be recognised
-		self.cursor_deadzone = 0.2
+		self.cursor_deadzone = 0.3
 		#sets the cursor speed
-		self.cursor_speed = 10
+		self.cursor_speed = 20
 		#sets cursor colour
 		self.cursor_colour = (0,255,0)
 		#sets cursor size (raidus of circle)
 		self.cursor_size = 50
 
-	def controller_input(self):
-		for event in pygame.event.get():
-			if event.type == pygame.JOYAXISMOTION:
-				#x axis
-				if self.joystick.get_axis(0) != 0:
-					self.cursor_motion[event.axis] = event.value
-				#y axis
-			if self.joystick.get_axis(1) != 0:
-				self.cursor_motion[event.axis] = event.value
-				if event.type == pygame.JOYBUTTONDOWN:
-					if event.button == 0:
-						self.a_button_pressed = True
-					if event.button == 9:
-						self.l1_button_pressed = True
-					if event.button == 10:
-						self.r1_button_pressed = True
-					if event.button == 6:
-						self.options_button_pressed = True
+	def controller_input(self,event):
+		#print(pygame.joystick.get_count())
+		#print("controller input")
+		if event.type == pygame.JOYAXISMOTION:
+			self.cursor_motion[0] = self.joystick.get_axis(0)
+			self.cursor_motion[1] = self.joystick.get_axis(1)
 
-	def move_cursor(self):
+		elif event.type == pygame.JOYBUTTONDOWN:
+			if event.button == 0:
+				self.a_button_pressed = True
+			if event.button == 9:
+				self.l1_button_pressed = True
+			if event.button == 10:
+				self.r1_button_pressed = True
+			if event.button == 6:
+				self.options_button_pressed = True
+				
+		elif event.type == pygame.JOYBUTTONUP:
+			if event.button == 0:
+				self.a_button_pressed = False
+			if event.button == 9:
+				self.l1_button_pressed = False
+			if event.button == 10:
+				self.r1_button_pressed = False
+			if event.button == 6:
+				self.options_button_pressed = False
+
+	def move_cursor(self,screen):
 		#x axis
 		if abs(self.cursor_motion[0]) < self.cursor_deadzone:
 			self.cursor_motion[0] = 0
@@ -60,9 +66,7 @@ class Cursor():
 		self.cursor_x += self.cursor_motion[0] * self.cursor_speed
 		self.cursor_y += self.cursor_motion[1] * self.cursor_speed
 
-	def update_cursor(self,screen):
 		pygame.draw.circle(screen,self.cursor_colour,(int(self.cursor_x),int(self.cursor_y)),self.cursor_size)
-
 #JOYSTICK BUTTONS FOR SWITCH PRO CONTROLLER
 
 #Horizontal Axis - Axis 0
