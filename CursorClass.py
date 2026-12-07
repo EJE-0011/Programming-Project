@@ -28,8 +28,6 @@ class Cursor():
 		self.cursor_size = 50
 
 	def controller_input(self,event):
-		#print(pygame.joystick.get_count())
-		#print("controller input")
 		if event.type == pygame.JOYAXISMOTION:
 			self.cursor_motion[0] = self.joystick.get_axis(0)
 			self.cursor_motion[1] = self.joystick.get_axis(1)
@@ -67,6 +65,7 @@ class Cursor():
 		self.cursor_y += self.cursor_motion[1] * self.cursor_speed
 
 		pygame.draw.circle(screen,self.cursor_colour,(int(self.cursor_x),int(self.cursor_y)),self.cursor_size)
+
 #JOYSTICK BUTTONS FOR SWITCH PRO CONTROLLER
 
 #Horizontal Axis - Axis 0

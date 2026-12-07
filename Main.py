@@ -22,11 +22,11 @@ def load_main_menu():
 	current_menu = main_menu
 
 def play():
-	print("hi")
+	print("play button pressed")
 
 def load_settings_menu():
 	#current_menu = settings_menu
-	print("hi")
+	print("settings button pressed")
 
 def quit_game():
 	global running
