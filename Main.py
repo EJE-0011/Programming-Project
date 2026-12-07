@@ -18,6 +18,10 @@ screen = pygame.display.set_mode((screen_width, screen_height))
 Clock = pygame.time.Clock()
 FPS = 30
 
+def do_nothing():
+	print("do nothing button pressed")
+	pass
+
 def load_main_menu():
 	current_menu = main_menu
 
@@ -32,22 +36,36 @@ def quit_game():
 	global running
 	running = False
 
+#1 pixel of a sprite is equivalent to 10 pixels on screen
 play_button_sprite = pygame.image.load("Images/PlayButton.png")
 play_button_highlighted_sprite = pygame.image.load("Images/PlayButtonHighlighted.png")
+play_button_sprite = pygame.transform.scale(play_button_sprite, (310, 110))
+play_button_highlighted_sprite = pygame.transform.scale(play_button_highlighted_sprite, (310, 110))
+
 settings_button_sprite = pygame.image.load("Images/SettingsButton.png")
 settings_button_highlighted_sprite = pygame.image.load("Images/SettingsButtonHighlighted.png")
+settings_button_sprite = pygame.transform.scale(settings_button_sprite, (590, 110))
+settings_button_highlighted_sprite = pygame.transform.scale(settings_button_highlighted_sprite, (590, 110))
+
 quit_button_sprite = pygame.image.load("Images/QuitButton.png")
 quit_button_highlighted_sprite = pygame.image.load("Images/QuitButtonHighlighted.png")
+quit_button_sprite = pygame.transform.scale(quit_button_sprite, (310, 110))
+quit_button_highlighted_sprite = pygame.transform.scale(quit_button_highlighted_sprite, (310, 110))
+
+#need to find a different way of doing this as the title image is not a button and does not need to be highlighted
+title_image_sprite = pygame.image.load("Images/TitleImage.png")
+title_image_sprite = pygame.transform.scale(title_image_sprite, (670, 260))
 
 #repeat for all buttons
 
-play_button = Button(200,200,play_button_sprite,play_button_highlighted_sprite,play)
-settings_button = Button(200,400,settings_button_sprite,settings_button_highlighted_sprite,load_settings_menu)
-quit_button = Button(200,600,quit_button_sprite,quit_button_highlighted_sprite,quit_game)
+play_button = Button(565,350,play_button_sprite,play_button_highlighted_sprite,play)
+settings_button = Button(425,470,settings_button_sprite,settings_button_highlighted_sprite,load_settings_menu)
+quit_button = Button(565,590,quit_button_sprite,quit_button_highlighted_sprite,quit_game)
+title_image = Button(385,20,title_image_sprite,title_image_sprite,do_nothing)
 #repeat for all buttons
 
 #defining all the menus
-main_menu = Menus(screen,play_button,settings_button,quit_button)
+main_menu = Menus(screen,play_button,settings_button,quit_button,title_image)
 #repeat for all menus
 
 #this will change depending on what menu needs to be loaded
