@@ -23,14 +23,15 @@ def do_nothing():
 	pass
 
 def load_main_menu():
+	global current_menu
 	current_menu = main_menu
 
 def play():
 	print("play button pressed")
 
 def load_settings_menu():
-	#current_menu = settings_menu
-	print("settings button pressed")
+	global current_menu
+	current_menu = settings_menu
 
 def quit_game():
 	global running
@@ -52,20 +53,32 @@ quit_button_highlighted_sprite = pygame.image.load("Images/QuitButtonHighlighted
 quit_button_sprite = pygame.transform.scale(quit_button_sprite, (310, 110))
 quit_button_highlighted_sprite = pygame.transform.scale(quit_button_highlighted_sprite, (310, 110))
 
-#need to find a different way of doing this as the title image is not a button and does not need to be highlighted
+back_button_sprite = pygame.image.load("Images/BackButton.png")
+back_button_highlighted_sprite = pygame.image.load("Images/BackButtonHighlighted.png")
+back_button_sprite = pygame.transform.scale(back_button_sprite, (170, 150))
+back_button_highlighted_sprite = pygame.transform.scale(back_button_highlighted_sprite, (170, 150))
+
+#need to find a different way of doing this as the title image and settings image is not a button and does not need to be highlighted
 title_image_sprite = pygame.image.load("Images/TitleImage.png")
 title_image_sprite = pygame.transform.scale(title_image_sprite, (670, 260))
+
+settings_image_sprite = pygame.image.load("Images/SettingsImage.png")
+settings_image_sprite = pygame.transform.scale(settings_image_sprite, (650, 150))
 
 #repeat for all buttons
 
 play_button = Button(565,350,play_button_sprite,play_button_highlighted_sprite,play)
 settings_button = Button(425,470,settings_button_sprite,settings_button_highlighted_sprite,load_settings_menu)
 quit_button = Button(565,590,quit_button_sprite,quit_button_highlighted_sprite,quit_game)
+back_button = Button(20,20,back_button_sprite,back_button_highlighted_sprite,load_main_menu)
 title_image = Button(385,20,title_image_sprite,title_image_sprite,do_nothing)
+settings_image = Button(395,20,settings_image_sprite,settings_image_sprite,do_nothing)
 #repeat for all buttons
 
 #defining all the menus
 main_menu = Menus(screen,play_button,settings_button,quit_button,title_image)
+settings_menu = Menus(screen,settings_image,back_button)
+
 #repeat for all menus
 
 #this will change depending on what menu needs to be loaded
