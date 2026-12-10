@@ -38,52 +38,60 @@ def quit_game():
 	running = False
 
 #1 pixel of a sprite is equivalent to 10 pixels on screen
-play_button_sprite = pygame.image.load("Images/PlayButton.png")
-play_button_highlighted_sprite = pygame.image.load("Images/PlayButtonHighlighted.png")
-play_button_sprite = pygame.transform.scale(play_button_sprite, (310, 110))
-play_button_highlighted_sprite = pygame.transform.scale(play_button_highlighted_sprite, (310, 110))
+#buttons for navigating the menus
+play_button_sprite = pygame.transform.scale(pygame.image.load("Images/PlayButton.png"), (310, 110))
+play_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/PlayButtonHighlighted.png"), (310, 110))
+settings_button_sprite = pygame.transform.scale(pygame.image.load("Images/SettingsButton.png"), (590, 110))
+settings_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/SettingsButtonHighlighted.png"), (590, 110))
+quit_button_sprite = pygame.transform.scale(pygame.image.load("Images/QuitButton.png"), (310, 110))
+quit_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/QuitButtonHighlighted.png"), (310, 110))
+back_button_sprite = pygame.transform.scale(pygame.image.load("Images/BackButton.png"), (120, 110))
+back_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/BackButtonHighlighted.png"), (120, 110))
 
-settings_button_sprite = pygame.image.load("Images/SettingsButton.png")
-settings_button_highlighted_sprite = pygame.image.load("Images/SettingsButtonHighlighted.png")
-settings_button_sprite = pygame.transform.scale(settings_button_sprite, (590, 110))
-settings_button_highlighted_sprite = pygame.transform.scale(settings_button_highlighted_sprite, (590, 110))
-
-quit_button_sprite = pygame.image.load("Images/QuitButton.png")
-quit_button_highlighted_sprite = pygame.image.load("Images/QuitButtonHighlighted.png")
-quit_button_sprite = pygame.transform.scale(quit_button_sprite, (310, 110))
-quit_button_highlighted_sprite = pygame.transform.scale(quit_button_highlighted_sprite, (310, 110))
-
-back_button_sprite = pygame.image.load("Images/BackButton.png")
-back_button_highlighted_sprite = pygame.image.load("Images/BackButtonHighlighted.png")
-back_button_sprite = pygame.transform.scale(back_button_sprite, (170, 150))
-back_button_highlighted_sprite = pygame.transform.scale(back_button_highlighted_sprite, (170, 150))
+#colour options in the settings menu
+blue_button_sprite = pygame.transform.scale(pygame.image.load("Images/BlueButton.png"), (120, 110))
+blue_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/BlueButtonHighlighted.png"), (120, 110))
+red_button_sprite = pygame.transform.scale(pygame.image.load("Images/RedButton.png"), (120, 110))
+red_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/RedButtonHighlighted.png"), (120, 110))
+green_button_sprite = pygame.transform.scale(pygame.image.load("Images/GreenButton.png"), (120, 110))
+green_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/GreenButtonHighlighted.png"), (120, 110))
+yellow_button_sprite = pygame.transform.scale(pygame.image.load("Images/YellowButton.png"), (120, 110))
+yellow_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/YellowButtonHighlighted.png"), (120, 110))
+pink_button_sprite = pygame.transform.scale(pygame.image.load("Images/PinkButton.png"), (120, 110))
+pink_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/PinkButtonHighlighted.png"), (120, 110))
+orange_button_sprite = pygame.transform.scale(pygame.image.load("Images/OrangeButton.png"), (120, 110))
+orange_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/OrangeButtonHighlighted.png"), (120, 110))
 
 #need to find a different way of doing this as the title image and settings image is not a button and does not need to be highlighted
-title_image_sprite = pygame.image.load("Images/TitleImage.png")
-title_image_sprite = pygame.transform.scale(title_image_sprite, (670, 260))
+title_image_sprite = pygame.transform.scale(pygame.image.load("Images/TitleImage.png"), (670, 260))
+settings_image_sprite = pygame.transform.scale(pygame.image.load("Images/SettingsImage.png"), (650, 150))
+laser_colour_image_sprite = pygame.transform.scale(pygame.image.load("Images/LaserColourImage.png"), (830, 110))
 
-settings_image_sprite = pygame.image.load("Images/SettingsImage.png")
-settings_image_sprite = pygame.transform.scale(settings_image_sprite, (650, 150))
-
-#repeat for all buttons
-
+#defining all the buttons
 play_button = Button(565,350,play_button_sprite,play_button_highlighted_sprite,play)
 settings_button = Button(425,470,settings_button_sprite,settings_button_highlighted_sprite,load_settings_menu)
 quit_button = Button(565,590,quit_button_sprite,quit_button_highlighted_sprite,quit_game)
 back_button = Button(20,20,back_button_sprite,back_button_highlighted_sprite,load_main_menu)
+#defining all the images
 title_image = Button(385,20,title_image_sprite,title_image_sprite,do_nothing)
 settings_image = Button(395,20,settings_image_sprite,settings_image_sprite,do_nothing)
-#repeat for all buttons
+laser_colour_image = Button(190,200,laser_colour_image_sprite,laser_colour_image_sprite,do_nothing)
+#defining all the colour option buttons
+blue_button = Button(230,330,blue_button_sprite,blue_button_highlighted_sprite,do_nothing)
+red_button = Button(400,330,red_button_sprite,red_button_highlighted_sprite,do_nothing)
+green_button = Button(570,330,green_button_sprite,green_button_highlighted_sprite,do_nothing)
+yellow_button = Button(740,330,yellow_button_sprite,yellow_button_highlighted_sprite,do_nothing)
+pink_button = Button(910,330,pink_button_sprite,pink_button_highlighted_sprite,do_nothing)
+orange_button = Button(1080,330,orange_button_sprite,orange_button_highlighted_sprite,do_nothing)
 
 #defining all the menus
 main_menu = Menus(screen,play_button,settings_button,quit_button,title_image)
-settings_menu = Menus(screen,settings_image,back_button)
-
-#repeat for all menus
+settings_menu = Menus(screen,settings_image,laser_colour_image,back_button,red_button,blue_button,green_button,yellow_button,pink_button,orange_button)
 
 #this will change depending on what menu needs to be loaded
 current_menu = main_menu
 
+#defining the cursor
 cursor = Cursor()
 
 #continuous game loop

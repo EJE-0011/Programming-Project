@@ -23,9 +23,9 @@ class Cursor():
 		#sets the cursor speed
 		self.cursor_speed = 20
 		#sets cursor colour
-		self.cursor_colour = (0,255,0)
+		self.cursor_colour = (102,205,170)
 		#sets cursor size (raidus of circle)
-		self.cursor_size = 50
+		self.cursor_size = 20
 
 	def controller_input(self,event):
 		if event.type == pygame.JOYAXISMOTION:
