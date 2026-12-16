@@ -27,11 +27,14 @@ class Cursor():
 		#sets cursor size (raidus of circle)
 		self.cursor_size = 20
 
+	#handles all the controller input
 	def controller_input(self,event):
+		#detects if the joystick has moved and updates it
 		if event.type == pygame.JOYAXISMOTION:
 			self.cursor_motion[0] = self.joystick.get_axis(0)
 			self.cursor_motion[1] = self.joystick.get_axis(1)
 
+		#detects if a button has been pressed
 		elif event.type == pygame.JOYBUTTONDOWN:
 			if event.button == 0:
 				self.a_button_pressed = True
@@ -41,7 +44,8 @@ class Cursor():
 				self.r1_button_pressed = True
 			if event.button == 6:
 				self.options_button_pressed = True
-				
+
+		#detects if a button has been released
 		elif event.type == pygame.JOYBUTTONUP:
 			if event.button == 0:
 				self.a_button_pressed = False
@@ -52,6 +56,7 @@ class Cursor():
 			if event.button == 6:
 				self.options_button_pressed = False
 
+	#applies the deadzone and moves the cursor
 	def move_cursor(self,screen):
 		#x axis
 		if abs(self.cursor_motion[0]) < self.cursor_deadzone:

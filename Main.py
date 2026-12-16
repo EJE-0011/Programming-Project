@@ -18,21 +18,24 @@ screen = pygame.display.set_mode((screen_width, screen_height))
 Clock = pygame.time.Clock()
 FPS = 30
 
+#placeholder function for anything that doesn't do anything yet
 def do_nothing():
 	print("do nothing button pressed")
 	pass
 
+#button functions
+#loads the main menu
 def load_main_menu():
 	global current_menu
 	current_menu = main_menu
-
+#loads the level select menu
 def play():
 	print("play button pressed")
-
+#loads the settings menu
 def load_settings_menu():
 	global current_menu
 	current_menu = settings_menu
-
+#quits the game
 def quit_game():
 	global running
 	running = False

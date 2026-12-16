@@ -16,6 +16,8 @@ class Button:
 		#creates a rectangle the same dimensions as the image (used for collision detection with cursor)
 		self.rect = self.image.get_rect(topleft=(button_x_position,button_y_position))
 
+	#checks if the button is being hovered over and changes the sprite if it is
+	#also checks if the button is being pressed and runs the action if it is
 	def button_update(self,cursor):
 		if self.rect.collidepoint(cursor.cursor_x,cursor.cursor_y):
 			self.button_highlighted = True
@@ -26,5 +28,6 @@ class Button:
 		if self.button_highlighted and cursor.a_button_pressed:
 			self.action()
 
+	#draws the button to the screen
 	def draw_button(self,screen):
 		screen.blit(self.image,self.rect)
