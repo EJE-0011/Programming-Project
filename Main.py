@@ -31,8 +31,8 @@ def load_main_menu():
 	current_menu = main_menu
 #loads the level select menu
 def play():
-	screen.fill((0,0,0))
-	level_1.draw_level(screen)
+	global current_menu
+	current_menu = level_select_menu
 #loads the settings menu
 def load_settings_menu():
 	global current_menu
@@ -67,16 +67,43 @@ pink_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Image
 orange_button_sprite = pygame.transform.scale(pygame.image.load("Images/OrangeButton.png"), (120, 110))
 orange_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/OrangeButtonHighlighted.png"), (120, 110))
 
+#level number buttons in the level select menu
+level_1_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level1Button.png"), (120, 110))
+level_1_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level1ButtonHighlighted.png"), (120, 110))
+level_2_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level2Button.png"), (120, 110))
+level_2_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level2ButtonHighlighted.png"), (120, 110))
+level_3_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level3Button.png"), (120, 110))
+level_3_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level3ButtonHighlighted.png"), (120, 110))
+level_4_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level4Button.png"), (120, 110))
+level_4_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level4ButtonHighlighted.png"), (120, 110))
+level_5_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level5Button.png"), (120, 110))
+level_5_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level5ButtonHighlighted.png"), (120, 110))
+level_6_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level6Button.png"), (120, 110))
+level_6_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level6ButtonHighlighted.png"), (120, 110))
+level_7_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level7Button.png"), (120, 110))
+level_7_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level7ButtonHighlighted.png"), (120, 110))
+level_8_button_sprite = pygame.transform.scale(pygame.image.load("Images/Level8Button.png"), (120, 110))
+level_8_button_highlighted_sprite = pygame.transform.scale(pygame.image.load("Images/Level8ButtonHighlighted.png"), (120, 110))
+
 #need to find a different way of doing this as the title image and settings image is not a button and does not need to be highlighted
 title_image_sprite = pygame.transform.scale(pygame.image.load("Images/TitleImage.png"), (670, 260))
 settings_image_sprite = pygame.transform.scale(pygame.image.load("Images/SettingsImage.png"), (650, 150))
 laser_colour_image_sprite = pygame.transform.scale(pygame.image.load("Images/LaserColourImage.png"), (830, 110))
 
-#defining all the buttons
+#defining all the buttons for menu navigation
 play_button = Button(565,350,play_button_sprite,play_button_highlighted_sprite,play)
 settings_button = Button(425,470,settings_button_sprite,settings_button_highlighted_sprite,load_settings_menu)
 quit_button = Button(565,590,quit_button_sprite,quit_button_highlighted_sprite,quit_game)
 back_button = Button(20,20,back_button_sprite,back_button_highlighted_sprite,load_main_menu)
+#defining all the level select buttons
+level_1_button = Button(230,200,level_1_button_sprite,level_1_button_highlighted_sprite,play)
+level_2_button = Button(400,200,level_2_button_sprite,level_2_button_highlighted_sprite,do_nothing)
+level_3_button = Button(570,200,level_3_button_sprite,level_3_button_highlighted_sprite,do_nothing)
+level_4_button = Button(740,200,level_4_button_sprite,level_4_button_highlighted_sprite,do_nothing)
+level_5_button = Button(910,200,level_5_button_sprite,level_5_button_highlighted_sprite,do_nothing)
+level_6_button = Button(1080,200,level_6_button_sprite,level_6_button_highlighted_sprite,do_nothing)
+level_7_button = Button(230,330,level_7_button_sprite,level_7_button_highlighted_sprite,do_nothing)
+level_8_button = Button(400,330,level_8_button_sprite,level_8_button_highlighted_sprite,do_nothing)
 #defining all the images
 title_image = Button(385,20,title_image_sprite,title_image_sprite,do_nothing)
 settings_image = Button(395,20,settings_image_sprite,settings_image_sprite,do_nothing)
@@ -92,6 +119,7 @@ orange_button = Button(1080,330,orange_button_sprite,orange_button_highlighted_s
 #defining all the menus
 main_menu = Menus(screen,play_button,settings_button,quit_button,title_image)
 settings_menu = Menus(screen,settings_image,laser_colour_image,back_button,red_button,blue_button,green_button,yellow_button,pink_button,orange_button)
+level_select_menu = Menus(screen,level_1_button,level_2_button,level_3_button,level_4_button,level_5_button,level_6_button,level_7_button,level_8_button,back_button)
 
 #this will change depending on what menu needs to be loaded
 current_menu = main_menu
