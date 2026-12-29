@@ -2,6 +2,7 @@ import pygame, os, math
 from ButtonClass import *
 from MenuClass import *
 from CursorClass import *
+from LevelClass import *
 pygame.init()
 
 #chooses monitor one as the monitor to display the window on
@@ -30,7 +31,8 @@ def load_main_menu():
 	current_menu = main_menu
 #loads the level select menu
 def play():
-	print("play button pressed")
+	screen.fill((0,0,0))
+	level_1.draw_level(screen)
 #loads the settings menu
 def load_settings_menu():
 	global current_menu
@@ -93,6 +95,27 @@ settings_menu = Menus(screen,settings_image,laser_colour_image,back_button,red_b
 
 #this will change depending on what menu needs to be loaded
 current_menu = main_menu
+
+#defining the array which will hold all of the walls in the level
+walls = []
+
+#defining all of the levels
+#each square is made up of 90x90 pixels, meaning each level is 9 squares tall and 16 squares wide
+levels = [[
+	"WWWWWWWWWWWWWWWW",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"WWWWWWWWWWWWWWWW"
+]]
+
+#defining the first level
+level_1 = Levels(levels[0], walls)
+
 
 #defining the cursor
 cursor = Cursor()
