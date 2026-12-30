@@ -26,6 +26,11 @@ class Cursor():
 		self.cursor_colour = (102,205,170)
 		#sets cursor size (raidus of circle)
 		self.cursor_size = 20
+		#defines the maximum and minimum values for the cursor position, ensuring it doesn't go off screen
+		self.max_x = 1440
+		self.min_x = 0
+		self.max_y = 810
+		self.min_y = 0
 
 	#handles all the controller input
 	def controller_input(self,event):
@@ -68,6 +73,10 @@ class Cursor():
 		#moves the x and y position of the cursor
 		self.cursor_x += self.cursor_motion[0] * self.cursor_speed
 		self.cursor_y += self.cursor_motion[1] * self.cursor_speed
+
+		#ensures the cursor stays within the screen boundaries
+		self.cursor_x = max(self.min_x, min(self.max_x, self.cursor_x))
+		self.cursor_y = max(self.min_y, min(self.max_y, self.cursor_y))
 
 		pygame.draw.circle(screen,self.cursor_colour,(int(self.cursor_x),int(self.cursor_y)),self.cursor_size)
 
