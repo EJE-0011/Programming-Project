@@ -24,8 +24,8 @@ class Cursor():
 		#sets the cursor speed
 		self.cursor_speed = 20
 		#sets cursor colour
-		self.cursor_colour = (102,205,170)
-		#sets cursor size (raidus of circle)
+		self.cursor_colour = (255,255,255)
+		#sets cursor size (radius of circle)
 		self.cursor_size = 20
 		#defines the maximum and minimum values for the cursor position, ensuring it doesn't go off screen
 		self.max_x = 1440
@@ -83,6 +83,7 @@ class Cursor():
 		self.cursor_x = max(self.min_x, min(self.max_x, self.cursor_x))
 		self.cursor_y = max(self.min_y, min(self.max_y, self.cursor_y))
 
+		pygame.draw.circle(screen,(255,255,255),(int(self.cursor_x),int(self.cursor_y)),(self.cursor_size+5))
 		pygame.draw.circle(screen,self.cursor_colour,(int(self.cursor_x),int(self.cursor_y)),self.cursor_size)
 
 #JOYSTICK BUTTONS FOR SWITCH PRO CONTROLLER

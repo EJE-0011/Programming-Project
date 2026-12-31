@@ -24,6 +24,11 @@ gamestate_level = 2
 gamestate = gamestate_menu
 #print(gamestate)
 
+#defining the cursor
+cursor = Cursor()
+
+cursor_colours = ["#3973ad","#94241a","#317545","#edac4a","#b3508d","#d16630"]
+
 #defining the array which will hold all of the walls in the level
 walls = []
 
@@ -75,7 +80,6 @@ def quit_game():
 	global running
 	running = False
 def set_level(level_number):
-	print("set level called")
 	global gamestate
 	gamestate = gamestate_level
 	global current_level_number
@@ -83,6 +87,8 @@ def set_level(level_number):
 	global current_level_data
 	global levels
 	current_level_data = Levels(levels[level_number],walls)
+def set_cursor_colour(current_colour):
+	cursor.cursor_colour = pygame.Color(current_colour)
 
 #1 pixel of a sprite is equivalent to 10 pixels on screen
 #buttons for navigating the menus
@@ -152,12 +158,12 @@ title_image = Button(385,20,title_image_sprite,title_image_sprite,do_nothing)
 settings_image = Button(395,20,settings_image_sprite,settings_image_sprite,do_nothing)
 laser_colour_image = Button(190,200,laser_colour_image_sprite,laser_colour_image_sprite,do_nothing)
 #defining all the colour option buttons
-blue_button = Button(230,330,blue_button_sprite,blue_button_highlighted_sprite,do_nothing)
-red_button = Button(400,330,red_button_sprite,red_button_highlighted_sprite,do_nothing)
-green_button = Button(570,330,green_button_sprite,green_button_highlighted_sprite,do_nothing)
-yellow_button = Button(740,330,yellow_button_sprite,yellow_button_highlighted_sprite,do_nothing)
-pink_button = Button(910,330,pink_button_sprite,pink_button_highlighted_sprite,do_nothing)
-orange_button = Button(1080,330,orange_button_sprite,orange_button_highlighted_sprite,do_nothing)
+blue_button = Button(230,330,blue_button_sprite,blue_button_highlighted_sprite,lambda:set_cursor_colour(cursor_colours[0]))
+red_button = Button(400,330,red_button_sprite,red_button_highlighted_sprite,lambda:set_cursor_colour(cursor_colours[1]))
+green_button = Button(570,330,green_button_sprite,green_button_highlighted_sprite,lambda:set_cursor_colour(cursor_colours[2]))
+yellow_button = Button(740,330,yellow_button_sprite,yellow_button_highlighted_sprite,lambda:set_cursor_colour(cursor_colours[3]))
+pink_button = Button(910,330,pink_button_sprite,pink_button_highlighted_sprite,lambda:set_cursor_colour(cursor_colours[4]))
+orange_button = Button(1080,330,orange_button_sprite,orange_button_highlighted_sprite,lambda:set_cursor_colour(cursor_colours[5]))
 
 #defining all the menus
 main_menu = Menus(screen,play_button,settings_button,quit_button,title_image)
@@ -171,8 +177,6 @@ current_menu = main_menu
 level_1 = Levels(levels[0], walls)
 
 
-#defining the cursor
-cursor = Cursor()
 
 #continuous game loop
 running = True
