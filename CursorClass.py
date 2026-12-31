@@ -10,6 +10,7 @@ class Cursor():
 		self.r1_button_pressed = False
 		self.r2_button_pressed = False
 		self.options_button_pressed = False
+		self.menu_button_pressed = False
 
 		#sets the starting position of the cursor
 		self.cursor_x = 200
@@ -49,6 +50,8 @@ class Cursor():
 				self.r1_button_pressed = True
 			if event.button == 6:
 				self.options_button_pressed = True
+			if event.button == 7:
+				self.menu_button_pressed = True
 
 		#detects if a button has been released
 		elif event.type == pygame.JOYBUTTONUP:
@@ -60,6 +63,8 @@ class Cursor():
 				self.r1_button_pressed = False
 			if event.button == 6:
 				self.options_button_pressed = False
+			if event.button == 7:
+				self.menu_button_pressed = False
 
 	#applies the deadzone and moves the cursor
 	def move_cursor(self,screen):

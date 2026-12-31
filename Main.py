@@ -19,6 +19,39 @@ screen = pygame.display.set_mode((screen_width, screen_height))
 Clock = pygame.time.Clock()
 FPS = 30
 
+gamestate_menu = 1
+gamestate_level = 2
+gamestate = gamestate_menu
+#print(gamestate)
+
+#defining the array which will hold all of the walls in the level
+walls = []
+
+#defining all of the levels
+#each square is made up of 90x90 pixels, meaning each level is 9 squares tall and 16 squares wide
+levels = [[],
+	[
+	"WWWWWWWWWWWWWWWW",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"W..............W",
+	"WWWWWWWWWWWWWWWW"],
+	[
+	"WWWWWWWWWWWWWWWW",
+	"W..............W",
+	"W..............W",
+	"W.......W......W",
+	"W.......W......W",
+	"W.......W......W",
+	"W..............W",
+	"W..............W",
+	"WWWWWWWWWWWWWWWW"],
+]
+
 #placeholder function for anything that doesn't do anything yet
 def do_nothing():
 	print("do nothing button pressed")
@@ -41,6 +74,15 @@ def load_settings_menu():
 def quit_game():
 	global running
 	running = False
+def set_level(level_number):
+	print("set level called")
+	global gamestate
+	gamestate = gamestate_level
+	global current_level_number
+	current_level_number = level_number
+	global current_level_data
+	global levels
+	current_level_data = Levels(levels[level_number],walls)
 
 #1 pixel of a sprite is equivalent to 10 pixels on screen
 #buttons for navigating the menus
@@ -95,9 +137,10 @@ play_button = Button(565,350,play_button_sprite,play_button_highlighted_sprite,p
 settings_button = Button(425,470,settings_button_sprite,settings_button_highlighted_sprite,load_settings_menu)
 quit_button = Button(565,590,quit_button_sprite,quit_button_highlighted_sprite,quit_game)
 back_button = Button(20,20,back_button_sprite,back_button_highlighted_sprite,load_main_menu)
+
 #defining all the level select buttons
-level_1_button = Button(230,200,level_1_button_sprite,level_1_button_highlighted_sprite,play)
-level_2_button = Button(400,200,level_2_button_sprite,level_2_button_highlighted_sprite,do_nothing)
+level_1_button = Button(230,200,level_1_button_sprite,level_1_button_highlighted_sprite,lambda:set_level(1))
+level_2_button = Button(400,200,level_2_button_sprite,level_2_button_highlighted_sprite,lambda:set_level(2))
 level_3_button = Button(570,200,level_3_button_sprite,level_3_button_highlighted_sprite,do_nothing)
 level_4_button = Button(740,200,level_4_button_sprite,level_4_button_highlighted_sprite,do_nothing)
 level_5_button = Button(910,200,level_5_button_sprite,level_5_button_highlighted_sprite,do_nothing)
@@ -124,23 +167,6 @@ level_select_menu = Menus(screen,level_1_button,level_2_button,level_3_button,le
 #this will change depending on what menu needs to be loaded
 current_menu = main_menu
 
-#defining the array which will hold all of the walls in the level
-walls = []
-
-#defining all of the levels
-#each square is made up of 90x90 pixels, meaning each level is 9 squares tall and 16 squares wide
-levels = [[
-	"WWWWWWWWWWWWWWWW",
-	"W..............W",
-	"W..............W",
-	"W..............W",
-	"W..............W",
-	"W..............W",
-	"W..............W",
-	"W..............W",
-	"WWWWWWWWWWWWWWWW"
-]]
-
 #defining the first level
 level_1 = Levels(levels[0], walls)
 
@@ -152,13 +178,15 @@ cursor = Cursor()
 running = True
 #main game loop
 while running:
-
+	
 	for event in pygame.event.get():
 		#controller input
 		if event.type == pygame.JOYAXISMOTION:
 			cursor.controller_input(event)
 		elif event.type == pygame.JOYBUTTONDOWN:
 			cursor.controller_input(event)
+			if event.button == 7:
+				gamestate = gamestate_menu
 		elif event.type == pygame.JOYBUTTONUP:
 			cursor.controller_input(event)
 		#quitting the game
@@ -168,10 +196,14 @@ while running:
 		elif event.type == pygame.QUIT:
 			#print(event)
 			running = False
-		
-	current_menu.update_menu(cursor)
-	current_menu.draw_menu()
-	cursor.move_cursor(screen)
+	#print(gamestate)
+	if gamestate == gamestate_menu:
+		current_menu.update_menu(cursor)
+		current_menu.draw_menu()
+		cursor.move_cursor(screen)
+	elif gamestate == gamestate_level:
+		current_level_data.draw_level(screen)
+		cursor.move_cursor(screen)
 	
 	pygame.display.flip()
 	Clock.tick(FPS)

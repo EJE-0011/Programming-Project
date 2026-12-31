@@ -1,7 +1,7 @@
 class Button:
 	def __init__(self,button_x_position,button_y_position,button_sprite,button_highlighted_sprite,button_action):
 		#x position of the button
-		self.a_position = button_x_position
+		self.x_position = button_x_position
 		#y position of the button
 		self.y_position = button_y_position
 		self.action = button_action
